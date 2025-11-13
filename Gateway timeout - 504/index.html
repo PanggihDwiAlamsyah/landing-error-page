@@ -1,0 +1,76 @@
+<!-- File: /error-landing/504.html -->
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <title>504 — Gateway Timeout</title>
+  <style>
+    :root{
+      --bg1:#0f172a;
+      --bg2:#0b1220;
+      --accent:#ab47bc;
+      --muted:#9aa4b2;
+      --card:#0c1220cc;
+    }
+    *{box-sizing:border-box}
+    html,body{height:100%;margin:0;font-family:Inter,ui-sans-serif,system-ui,-apple-system,"Segoe UI",Roboto,"Helvetica Neue",Arial}
+    body{
+      background:linear-gradient(135deg,var(--bg1),var(--bg2));
+      display:flex;align-items:center;justify-content:center;padding:24px;color:#e6eef6;
+      overflow:hidden;
+    }
+    .error-page{width:100%;max-width:880px;position:relative;animation:bgMove 8s infinite alternate ease-in-out}
+    .card{
+      background:rgba(255,255,255,0.03);
+      border-radius:14px;padding:40px;text-align:center;backdrop-filter:blur(6px);
+      box-shadow:0 6px 30px rgba(2,6,23,0.6);
+      animation:fadeIn 1s ease forwards;
+    }
+    .emoji{font-size:52px;margin-bottom:8px;display:inline-block}
+    .rotate-slow{animation:rotateSlow 6s linear infinite}
+    h1{font-size:86px;margin:6px 0;letter-spacing:4px}
+    h2{font-size:20px;margin:6px 0;color:var(--accent)}
+    p{color:var(--muted);margin-top:12px}
+    .actions{margin-top:22px;display:flex;gap:12px;justify-content:center}
+    .btn{
+      display:inline-block;padding:10px 18px;border-radius:10px;text-decoration:none;font-weight:600;
+      background:linear-gradient(90deg,var(--accent),#ce93d8);color:#081024;
+      box-shadow:0 6px 18px rgba(171,71,188,0.12);
+      transition:transform .3s ease, box-shadow .3s ease;
+    }
+    .btn:hover{transform:translateY(-3px);box-shadow:0 8px 20px rgba(171,71,188,0.25)}
+    .btn.ghost{background:transparent;color:var(--muted);border:1px solid rgba(255,255,255,0.06)}
+    .hint{display:block;margin-top:18px;color:#7f8a98}
+
+    /* Animations */
+    @keyframes fadeIn{
+      from{opacity:0;transform:translateY(20px)}
+      to{opacity:1;transform:translateY(0)}
+    }
+    @keyframes rotateSlow{
+      from{transform:rotate(0deg)}
+      to{transform:rotate(360deg)}
+    }
+    @keyframes bgMove{
+      0%{background-position:0 0}
+      100%{background-position:100% 100%}
+    }
+  </style>
+</head>
+<body>
+  <main class="error-page">
+    <div class="card fade-in">
+      <div class="emoji rotate-slow">⏳</div>
+      <h1>504</h1>
+      <h2>Gateway Timeout</h2>
+      <p>The server took too long to respond. This might be due to heavy load or a network issue.</p>
+      <div class="actions">
+        <a class="btn" href="/">Go back</a>
+        <a class="btn ghost" href="javascript:location.reload()">Try Again</a>
+      </div>
+      <small class="hint">Please check your connection or try again later.</small>
+    </div>
+  </main>
+</body>
+</html>
